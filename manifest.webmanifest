@@ -1,0 +1,17 @@
+{
+  "id": "/Lingly-VoiceLab/",
+  "name": "Lingly Voice Lab",
+  "short_name": "Voice Lab",
+  "description": "Listen to free AI voices side by side in 7 languages and pick the most natural ones.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f6fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

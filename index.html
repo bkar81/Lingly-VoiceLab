@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingly Voice Lab</title>
+<meta name="description" content="Listen to free AI voices side by side in 7 languages and pick the most natural ones.">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14142b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#f6f6fb;--card:#ffffff;--text:#1d1b33;--muted:#6b6a80;--line:#e5e4ef;
+  --pri:#4f46e5;--pri-soft:#eceafe;--on-pri:#ffffff;
+  --good:#15803d;--good-soft:#dcfce7;--ok:#a16207;--ok-soft:#fef3c7;--bad:#b91c1c;--bad-soft:#fee2e2;
+  --shadow:0 1px 3px rgba(20,20,60,.08),0 4px 14px rgba(20,20,60,.05);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f0f1f;--card:#1a1a30;--text:#ecebff;--muted:#a3a2bd;--line:#2c2c48;
+  --pri:#8b86ff;--pri-soft:#2a2856;--on-pri:#0f0f1f;
+  --good:#4ade80;--good-soft:#14361f;--ok:#facc15;--ok-soft:#3a3010;--bad:#f87171;--bad-soft:#3d1717;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Tamil","Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Malayalam",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 6px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;max-width:880px;margin:0 auto}
+.top img{width:34px;height:34px;border-radius:10px}
+.top h1{font-size:19px;margin:0;flex:1;letter-spacing:.2px}
+.top h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.iconbtn{border:0;background:transparent;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.iconbtn:hover{background:var(--pri-soft)}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;max-width:880px;margin:0 auto;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.chip b{font-weight:600}
+.chip span{color:var(--muted);margin-left:6px;font-size:13px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.85}
+.tabs{display:flex;gap:4px;max-width:880px;margin:4px auto 0}
+.tab{flex:1;border:0;background:transparent;padding:9px;border-radius:10px;font-weight:600;color:var(--muted);text-align:center}
+.tab[aria-selected=true]{background:var(--pri-soft);color:var(--pri)}
+main{max-width:880px;margin:0 auto;padding:14px 16px 110px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--on-pri)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);user-select:none}
+.switch input{appearance:none;width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:.2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--pri)}
+.switch input:checked::after{left:19px}
+.note{background:var(--ok-soft);color:var(--text);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:22px 4px 10px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin-bottom:10px}
+.voices{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.vhead{display:flex;align-items:center;gap:8px}
+.vbadge{width:34px;height:34px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:700}
+.vname{font-weight:700}
+.vmeta{font-size:13px;color:var(--muted)}
+.vengine{font-size:12px;color:var(--muted);margin-top:6px;display:none}
+body.names .vengine{display:block}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.rate button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 4px;font-size:13px;font-weight:600}
+.rate button.r-natural[aria-pressed=true]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.rate button.r-okay[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.rate button.r-robotic[aria-pressed=true]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.line{display:flex;flex-direction:column;gap:8px}
+.ltext{font-size:20px;font-weight:600;line-height:1.35}
+.lmean{font-size:14px;color:var(--muted)}
+.plays{display:flex;flex-wrap:wrap;gap:6px}
+.pbtn{min-width:46px;height:38px;border:1px solid var(--line);background:var(--bg);border-radius:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px}
+.pbtn svg{width:12px;height:12px;fill:currentColor}
+.pbtn.all{color:var(--pri);border-color:var(--pri);background:transparent}
+.pbtn.playing{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.pbtn.rated-natural{box-shadow:inset 0 -3px 0 var(--good)}
+.pbtn.rated-okay{box-shadow:inset 0 -3px 0 var(--ok)}
+.pbtn.rated-robotic{box-shadow:inset 0 -3px 0 var(--bad)}
+.bubble{max-width:85%;padding:9px 12px;border-radius:14px;margin:4px 0}
+.bubble.A{background:var(--pri-soft);align-self:flex-start;border-top-left-radius:4px}
+.bubble.B{background:var(--bg);border:1px solid var(--line);align-self:flex-end;border-top-right-radius:4px}
+.bubble .who{font-size:12px;font-weight:700;color:var(--muted)}
+.bubble .t{font-size:18px;font-weight:600}
+.bubble .m{font-size:13px;color:var(--muted)}
+.dlg{display:flex;flex-direction:column}
+.res-win{font-size:15px;margin:6px 0 10px}
+.res-win b{color:var(--good)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;border-top:0}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.tag.natural{background:var(--good-soft);color:var(--good)}
+.tag.okay{background:var(--ok-soft);color:var(--ok)}
+.tag.robotic{background:var(--bad-soft);color:var(--bad)}
+.tag.none{background:var(--line);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.btn{border:0;background:var(--pri);color:var(--on-pri);border-radius:12px;padding:10px 16px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.danger-ghost{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.progress{font-size:14px;color:var(--muted);margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.now{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:6;transform:translateY(110%);transition:.2s}
+.now.show{transform:none}
+.now .txt{flex:1;min-width:0}
+.now .txt div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .txt .s{font-size:12px;color:var(--muted)}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);max-width:440px;width:calc(100% - 32px);padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,10,30,.5)}
+dialog h3{margin:0 0 8px}
+dialog p{margin:8px 0;color:var(--muted);font-size:14px}
+.off{font-size:13px;color:var(--muted);margin-top:28px;text-align:center}
+textarea{width:100%;min-height:180px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px;font:13px/1.4 ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img src="icons/icon.svg" alt="">
+    <h1>Lingly Voice Lab<small>Pick the most natural voice for each language</small></h1>
+    <button class="iconbtn" id="aboutBtn" aria-label="About">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    </button>
+  </div>
+  <nav class="langs" id="langs" aria-label="Languages"></nav>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabListen" aria-selected="true">Listen</button>
+    <button class="tab" role="tab" id="tabResults" aria-selected="false">Results</button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="now" id="now">
+  <button class="pbtn playing" id="nowStop" aria-label="Stop"><svg viewBox="0 0 10 10"><rect width="10" height="10" rx="1.5"/></svg></button>
+  <div class="txt"><div id="nowT"></div><div class="s" id="nowS"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="about">
+  <h3>Lingly Voice Lab</h3>
+  <p>A small test before Lingly is built. Every line was made ahead of time by free, open voice models, so the page works offline once it has loaded.</p>
+  <p>Tap a voice letter to hear it, rate each voice as natural, okay or robotic, then open Results to see the winner per language and copy the summary.</p>
+  <p>Voice models and their licences are listed in LICENCES.md in this app's folder.</p>
+  <p id="aboutVer"></p>
+  <p><b style="color:var(--text)">BYK · All Rights Reserved</b><br>For permission requests: bkar.dev@gmail.com</p>
+  <div class="actions" style="margin-bottom:0"><button class="btn" id="aboutClose">Close</button></div>
+</dialog>
+<dialog id="copyDlg">
+  <h3>Your summary</h3>
+  <p>Copy this text and send it back.</p>
+  <textarea id="copyText" readonly></textarea>
+  <div class="actions" style="margin-bottom:0"><button class="btn" id="copySel">Select all</button><button class="btn ghost" id="copyClose">Close</button></div>
+</dialog>
+<script>
+(()=>{
+const RK='lingly-voicelab-ratings-v1', SK='lingly-voicelab-settings-v1';
+const RATINGS=[['natural','Natural'],['okay','Okay'],['robotic','Robotic']];
+const SCORE={natural:2,okay:1,robotic:0};
+let DATA=null, ratings=load(RK,{}), settings=Object.assign({lang:'en',tab:'listen',slow:false,names:false},load(SK,{}));
+const $=s=>document.querySelector(s), main=$('#main');
+const audio=new Audio(); audio.preload='auto';
+let queue=[], playingBtn=null, stopFlag=false;
+
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(){localStorage.setItem(RK,JSON.stringify(ratings));localStorage.setItem(SK,JSON.stringify(settings))}
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids)if(c!=null)e.append(c);return e}
+const playIcon=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 10 10');s.innerHTML='<path d="M2 1l7 4-7 4z"/>';return s};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function lang(){return DATA.languages.find(l=>l.code===settings.lang)||DATA.languages[0]}
+function src(L,v,id){return `audio/${L.code}/${v.letter}/${id}.mp3`}
+function rateOf(L,v){return (ratings[L.code]||{})[v.id]}
+
+// ---------- audio ----------
+function setRate(){audio.playbackRate=settings.slow?0.75:1;audio.preservesPitch=true;audio.mozPreservesPitch=true;audio.webkitPreservesPitch=true}
+function stop(){stopFlag=true;queue=[];audio.pause();if(playingBtn)playingBtn.classList.remove('playing');playingBtn=null;$('#now').classList.remove('show')}
+function playList(list,btn){
+  stop();stopFlag=false;queue=list.slice();playingBtn=btn;if(btn)btn.classList.add('playing');next();
+}
+function next(){
+  if(stopFlag)return;
+  const it=queue.shift();
+  if(!it){stop();return}
+  $('#nowT').textContent=it.title;$('#nowS').textContent=it.sub+(settings.slow?' · slow':'');$('#now').classList.add('show');
+  audio.src=it.url;setRate();
+  audio.play().catch(()=>{toast('Could not play this clip');stop()});
+}
+audio.addEventListener('ended',()=>{if(queue.length)setTimeout(next,350);else stop()});
+audio.addEventListener('error',()=>{if(!stopFlag){toast('This clip could not load');stop()}});
+$('#nowStop').onclick=stop;
+
+// ---------- render ----------
+function renderLangs(){
+  const n=$('#langs');n.innerHTML='';
+  for(const L of DATA.languages){
+    const b=el('button',{class:'chip','aria-pressed':String(L.code===settings.lang),onclick:()=>{settings.lang=L.code;save();stop();render();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}},el('b',{text:L.name}),L.native!==L.name?el('span',{text:L.native}):null);
+    n.append(b);
+  }
+}
+function renderTabs(){
+  $('#tabListen').setAttribute('aria-selected',String(settings.tab==='listen'));
+  $('#tabResults').setAttribute('aria-selected',String(settings.tab==='results'));
+  $('#langs').style.display=settings.tab==='listen'?'flex':'none';
+}
+function voiceLabel(v){return `Voice ${v.letter}`}
+function vmeta(v){return v.gender[0].toUpperCase()+v.gender.slice(1)+(v.accent?` · ${v.accent} accent`:'')}
+
+function renderListen(){
+  const L=lang();main.innerHTML='';
+  const bar=el('div',{class:'bar'});
+  const seg=el('div',{class:'seg',role:'group','aria-label':'Speed'});
+  for(const [k,t] of [[false,'Normal'],[true,'Slow']]){
+    seg.append(el('button',{'aria-pressed':String(settings.slow===k),text:t,onclick:()=>{settings.slow=k;save();setRate();renderListen()}}));
+  }
+  const sw=el('label',{class:'switch'});const cb=el('input',{type:'checkbox'});cb.checked=settings.names;cb.onchange=()=>{settings.names=cb.checked;save();document.body.classList.toggle('names',settings.names)};
+  sw.append(cb,document.createTextNode('Show voice names'));
+  bar.append(seg,sw);main.append(bar);
+  if(L.note)main.append(el('div',{class:'note',text:L.note}));
+  const rated=L.voices.filter(v=>rateOf(L,v)).length;
+  main.append(el('div',{class:'progress',text:`${L.voices.length} voice${L.voices.length>1?'s':''} for ${L.name} · ${rated} rated`}));
+
+  main.append(el('h2',{text:'Rate the voices'}));
+  const vg=el('div',{class:'voices'});
+  for(const v of L.voices){
+    const r=rateOf(L,v);
+    const rate=el('div',{class:'rate'});
+    for(const [k,t] of RATINGS){
+      rate.append(el('button',{class:'r-'+k,'aria-pressed':String(r===k),text:t,onclick:()=>{
+        ratings[L.code]=ratings[L.code]||{};
+        if(ratings[L.code][v.id]===k)delete ratings[L.code][v.id];else ratings[L.code][v.id]=k;
+        save();renderListen();
+      }}));
+    }
+    const samp=el('button',{class:'pbtn all',title:'Play a sample',onclick:e=>playList(L.sentences.slice(0,3).map(s=>({url:src(L,v,s.id),title:s.text,sub:voiceLabel(v)})),e.currentTarget)},playIcon(),'Sample');
+    vg.append(el('div',{class:'card'},
+      el('div',{class:'vhead'},el('div',{class:'vbadge',text:v.letter}),el('div',{style:'flex:1'},el('div',{class:'vname',text:voiceLabel(v)}),el('div',{class:'vmeta',text:vmeta(v)})),samp),
+      el('div',{class:'vengine',text:`${v.engine} · ${v.licence}`}),rate));
+  }
+  main.append(vg);
+
+  const block=(title,list)=>{
+    main.append(el('h2',{text:title}));
+    for(const it of list){
+      const plays=el('div',{class:'plays'});
+      for(const v of L.voices){
+        const r=rateOf(L,v);
+        plays.append(el('button',{class:'pbtn'+(r?' rated-'+r:''),'aria-label':`Play ${voiceLabel(v)}`,onclick:e=>playList([{url:src(L,v,it.id),title:it.text,sub:voiceLabel(v)}],e.currentTarget)},playIcon(),v.letter));
+      }
+      if(L.voices.length>1)plays.append(el('button',{class:'pbtn all',onclick:e=>playList(L.voices.map(v=>({url:src(L,v,it.id),title:it.text,sub:voiceLabel(v)})),e.currentTarget)},playIcon(),'All'));
+      main.append(el('div',{class:'card line'},el('div',{class:'ltext',text:it.text,lang:L.code}),el('div',{class:'lmean',text:it.meaning}),plays));
+    }
+  };
+  block('Words',L.words);
+  block('Sentences',L.sentences);
+
+  main.append(el('h2',{text:'Dialogue'}));
+  const dlg=el('div',{class:'dlg'});
+  const names={A:'Arun',B:'Priya'};
+  for(const ln of L.dialogue.lines){
+    dlg.append(el('div',{class:'bubble '+ln.who},el('div',{class:'who',text:names[ln.who]}),el('div',{class:'t',text:ln.text,lang:L.code}),el('div',{class:'m',text:ln.meaning})));
+  }
+  const plays=el('div',{class:'plays',style:'margin-top:10px'});
+  for(const v of L.voices){
+    const r=rateOf(L,v);
+    plays.append(el('button',{class:'pbtn'+(r?' rated-'+r:''),'aria-label':`Play dialogue with ${voiceLabel(v)}`,onclick:e=>playList([{url:src(L,v,'d01'),title:'Dialogue',sub:voiceLabel(v)}],e.currentTarget)},playIcon(),v.letter));
+  }
+  main.append(el('div',{class:'card'},dlg,el('div',{class:'lmean',style:'margin-top:10px',text:'Each voice reads the whole dialogue.'}),plays));
+  main.append(el('div',{class:'off',id:'offline',text:offlineText}));
+}
+
+function winners(L){
+  const r=ratings[L.code]||{};const rated=L.voices.filter(v=>r[v.id]);
+  if(!rated.length)return [];
+  const best=Math.max(...rated.map(v=>SCORE[r[v.id]]));
+  return rated.filter(v=>SCORE[r[v.id]]===best);
+}
+function vdesc(v){return `Voice ${v.letter} (${v.gender}${v.accent?', '+v.accent:''}, ${v.engine})`}
+function summaryText(){
+  const lines=['Lingly Voice Lab results',''];
+  for(const L of DATA.languages){
+    const r=ratings[L.code]||{};const w=winners(L);
+    lines.push(`${L.name}: `+(w.length?`best ${w.map(vdesc).join(' / ')} - ${r[w[0].id]}`:'not rated yet'));
+    for(const v of L.voices)lines.push(`  ${v.letter}: ${r[v.id]||'not rated'} - ${v.gender}, ${v.engine}`);
+    lines.push('');
+  }
+  return lines.join('\n').trim();
+}
+function renderResults(){
+  main.innerHTML='';
+  const total=DATA.languages.reduce((a,L)=>a+L.voices.length,0);
+  const done=DATA.languages.reduce((a,L)=>a+L.voices.filter(v=>rateOf(L,v)).length,0);
+  main.append(el('div',{class:'progress',text:`${done} of ${total} voices rated`}));
+  const acts=el('div',{class:'actions'});
+  acts.append(el('button',{class:'btn',text:'Copy summary',onclick:copySummary}));
+  if(navigator.share)acts.append(el('button',{class:'btn ghost',text:'Share',onclick:()=>navigator.share({title:'Lingly Voice Lab results',text:summaryText()}).catch(()=>{})}));
+  acts.append(el('button',{class:'btn danger-ghost',text:'Clear ratings',onclick:()=>{if(confirm('Clear all your ratings?')){ratings={};save();renderResults()}}}));
+  main.append(acts);
+  for(const L of DATA.languages){
+    const r=ratings[L.code]||{};const w=winners(L);
+    const tb=el('table',{},el('tr',{},el('th',{text:'Voice'}),el('th',{text:'Model'}),el('th',{text:'Your rating'})));
+    for(const v of L.voices){
+      const k=r[v.id];
+      tb.append(el('tr',{},el('td',{},el('b',{text:v.letter}),document.createTextNode(' · '+v.gender)),el('td',{text:v.engine}),el('td',{},el('span',{class:'tag '+(k||'none'),text:k?k[0].toUpperCase()+k.slice(1):'Not rated'}))));
+    }
+    const win=el('div',{class:'res-win'});
+    if(w.length){win.append('Best: ',el('b',{text:w.map(v=>'Voice '+v.letter).join(', ')}),` (${r[w[0].id]})`+(w.length>1?' · tie':''))}else win.textContent='Not rated yet';
+    main.append(el('div',{class:'card'},el('div',{class:'vname',text:`${L.name} · ${L.native}`}),win,tb));
+  }
+}
+async function copySummary(){
+  const t=summaryText();
+  try{await navigator.clipboard.writeText(t);toast('Summary copied')}catch(e){$('#copyText').value=t;$('#copyDlg').showModal()}
+}
+function render(){renderLangs();renderTabs();document.body.classList.toggle('names',settings.names);settings.tab==='results'?renderResults():renderListen();}
+
+$('#tabListen').onclick=()=>{settings.tab='listen';save();render();window.scrollTo(0,0)};
+$('#tabResults').onclick=()=>{settings.tab='results';save();stop();render();window.scrollTo(0,0)};
+$('#aboutBtn').onclick=()=>$('#about').showModal();
+$('#aboutClose').onclick=()=>$('#about').close();
+$('#copyClose').onclick=()=>$('#copyDlg').close();
+$('#copySel').onclick=()=>{const t=$('#copyText');t.focus();t.select()};
+
+// ---------- offline ----------
+let offlineText='';
+function setOffline(t){offlineText=t;const o=document.getElementById('offline');if(o)o.textContent=t}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>{
+    navigator.serviceWorker.addEventListener('message',e=>{
+      if(e.data&&e.data.type==='progress')setOffline(`Saving clips for offline use: ${e.data.done} of ${e.data.total}`);
+      if(e.data&&e.data.type==='ready')setOffline('All clips are saved on this device and work offline.');
+    });
+    navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({type:'status'}));
+  }).catch(()=>setOffline('Offline saving is not available in this browser.'));
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+fetch('data/lab.json').then(r=>r.json()).then(d=>{DATA=d;$('#aboutVer').textContent='Version '+d.version;render()}).catch(()=>{main.textContent='Could not load the voice list. Check your connection and reload.'});
+})();
+</script>
+</body>
+</html>

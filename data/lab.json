@@ -1,0 +1,1491 @@
+{
+ "version": "1.0.0",
+ "languages": [
+  {
+   "code": "en",
+   "name": "English",
+   "native": "English",
+   "note": "",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "kokoro_am_michael",
+     "gender": "male",
+     "accent": "US",
+     "engine": "Kokoro-82M (voice am_michael)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 1.01,
+      "w02": 1.18,
+      "w03": 0.9,
+      "w04": 0.92,
+      "w05": 1.03,
+      "w06": 1.01,
+      "w07": 1.03,
+      "w08": 1.05,
+      "w09": 1.11,
+      "w10": 0.99,
+      "s01": 1.33,
+      "s02": 1.33,
+      "s03": 1.69,
+      "s04": 1.86,
+      "s05": 2.16,
+      "d01": 9.61
+     }
+    },
+    {
+     "letter": "B",
+     "id": "piper_en_GB_cori",
+     "gender": "female",
+     "accent": "UK",
+     "engine": "Piper (en_GB-cori-high)",
+     "licence": "Model MIT; voice data: Public domain recordings (LibriVox)",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.92,
+      "w02": 0.99,
+      "w03": 0.94,
+      "w04": 0.92,
+      "w05": 0.96,
+      "w06": 0.94,
+      "w07": 0.81,
+      "w08": 1.64,
+      "w09": 1.01,
+      "w10": 0.9,
+      "s01": 1.1,
+      "s02": 0.88,
+      "s03": 1.4,
+      "s04": 1.75,
+      "s05": 2.21,
+      "d01": 9.53
+     }
+    },
+    {
+     "letter": "C",
+     "id": "kokoro_bm_george",
+     "gender": "male",
+     "accent": "UK",
+     "engine": "Kokoro-82M (voice bm_george)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 1.11,
+      "w02": 1.29,
+      "w03": 0.99,
+      "w04": 0.94,
+      "w05": 1.07,
+      "w06": 1.09,
+      "w07": 0.99,
+      "w08": 1.09,
+      "w09": 1.18,
+      "w10": 1.09,
+      "s01": 1.37,
+      "s02": 1.39,
+      "s03": 2.03,
+      "s04": 1.97,
+      "s05": 2.52,
+      "d01": 10.49
+     }
+    },
+    {
+     "letter": "D",
+     "id": "kokoro_bf_emma",
+     "gender": "female",
+     "accent": "UK",
+     "engine": "Kokoro-82M (voice bf_emma)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 0.88,
+      "w02": 1.09,
+      "w03": 0.82,
+      "w04": 0.77,
+      "w05": 0.9,
+      "w06": 0.92,
+      "w07": 0.86,
+      "w08": 0.86,
+      "w09": 0.88,
+      "w10": 0.88,
+      "s01": 1.29,
+      "s02": 1.24,
+      "s03": 1.61,
+      "s04": 1.73,
+      "s05": 1.99,
+      "d01": 8.63
+     }
+    },
+    {
+     "letter": "E",
+     "id": "kokoro_af_heart",
+     "gender": "female",
+     "accent": "US",
+     "engine": "Kokoro-82M (voice af_heart)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 0.99,
+      "w02": 1.01,
+      "w03": 0.97,
+      "w04": 0.94,
+      "w05": 1.07,
+      "w06": 0.99,
+      "w07": 1.01,
+      "w08": 1.03,
+      "w09": 1.11,
+      "w10": 1.01,
+      "s01": 1.14,
+      "s02": 1.16,
+      "s03": 1.43,
+      "s04": 1.52,
+      "s05": 1.93,
+      "d01": 8.63
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "Hello",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "Thank you",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "Yes",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "No",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "Please",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "Water",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "Food",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "Friend",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "Family",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "Today",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "Good morning.",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "How are you?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "My name is Arun.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "Where is the bus stand?",
+     "meaning": "Where is the bus stand?"
+    },
+    {
+     "id": "s05",
+     "text": "I like learning new languages.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "Hello! What is your name?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "My name is Priya. And yours?",
+      "meaning": "My name is Priya. And yours?"
+     },
+     {
+      "who": "A",
+      "text": "My name is Arun. Nice to meet you.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "Nice to meet you too.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ta",
+   "name": "Tamil",
+   "native": "தமிழ்",
+   "note": "Only one voice family (AI4Bharat, one female and one male) could be found for Tamil so far.",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "ai4b_ta_male",
+     "gender": "male",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (male speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.52,
+      "w02": 1.27,
+      "w03": 1.15,
+      "w04": 1.13,
+      "w05": 1.65,
+      "w06": 1.33,
+      "w07": 1.25,
+      "w08": 1.32,
+      "w09": 1.36,
+      "w10": 1.27,
+      "s01": 1.74,
+      "s02": 2.37,
+      "s03": 1.89,
+      "s04": 2.77,
+      "s05": 3.02,
+      "d01": 13.51
+     }
+    },
+    {
+     "letter": "B",
+     "id": "ai4b_ta_female",
+     "gender": "female",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (female speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.63,
+      "w02": 1.39,
+      "w03": 1.51,
+      "w04": 1.33,
+      "w05": 2.02,
+      "w06": 1.48,
+      "w07": 1.19,
+      "w08": 1.73,
+      "w09": 1.44,
+      "w10": 1.34,
+      "s01": 2.56,
+      "s02": 2.93,
+      "s03": 2.32,
+      "s04": 3.1,
+      "s05": 3.54,
+      "d01": 15.94
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "வணக்கம்",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "நன்றி",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "ஆம்",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "இல்லை",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "தயவுசெய்து",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "தண்ணீர்",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "உணவு",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "நண்பர்",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "குடும்பம்",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "இன்று",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "காலை வணக்கம்.",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "நீங்கள் எப்படி இருக்கிறீர்கள்?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "என் பெயர் அருண்.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "பேருந்து நிலையம் எங்கே இருக்கிறது?",
+     "meaning": "Where is the bus stand?"
+    },
+    {
+     "id": "s05",
+     "text": "எனக்குப் புதிய மொழிகளைக் கற்பது பிடிக்கும்.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "வணக்கம்! உங்கள் பெயர் என்ன?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "என் பெயர் பிரியா. உங்கள் பெயர்?",
+      "meaning": "My name is Priya. And yours?"
+     },
+     {
+      "who": "A",
+      "text": "என் பெயர் அருண். உங்களைச் சந்தித்ததில் மகிழ்ச்சி.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "எனக்கும் மகிழ்ச்சி.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "hi",
+   "name": "Hindi",
+   "native": "हिन्दी",
+   "note": "",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "kokoro_hf_alpha",
+     "gender": "female",
+     "accent": "",
+     "engine": "Kokoro-82M (voice hf_alpha)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 1.22,
+      "w02": 1.31,
+      "w03": 0.99,
+      "w04": 1.03,
+      "w05": 1.14,
+      "w06": 1.09,
+      "w07": 1.09,
+      "w08": 1.01,
+      "w09": 1.18,
+      "w10": 0.97,
+      "s01": 1.24,
+      "s02": 1.48,
+      "s03": 1.82,
+      "s04": 1.67,
+      "s05": 2.97,
+      "d01": 11.85
+     }
+    },
+    {
+     "letter": "B",
+     "id": "kokoro_hm_omega",
+     "gender": "male",
+     "accent": "",
+     "engine": "Kokoro-82M (voice hm_omega)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 1.18,
+      "w02": 1.29,
+      "w03": 0.86,
+      "w04": 0.97,
+      "w05": 1.03,
+      "w06": 0.94,
+      "w07": 0.99,
+      "w08": 0.97,
+      "w09": 1.14,
+      "w10": 1.09,
+      "s01": 1.24,
+      "s02": 1.43,
+      "s03": 1.78,
+      "s04": 1.69,
+      "s05": 2.97,
+      "d01": 11.55
+     }
+    },
+    {
+     "letter": "C",
+     "id": "ai4b_hi_female",
+     "gender": "female",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (female speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.31,
+      "w02": 1.46,
+      "w03": 1.05,
+      "w04": 1.12,
+      "w05": 1.26,
+      "w06": 1.16,
+      "w07": 1.34,
+      "w08": 1.23,
+      "w09": 1.46,
+      "w10": 1.03,
+      "s01": 1.55,
+      "s02": 1.6,
+      "s03": 2.18,
+      "s04": 1.83,
+      "s05": 3.09,
+      "d01": 13.37
+     }
+    },
+    {
+     "letter": "D",
+     "id": "ai4b_hi_male",
+     "gender": "male",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (male speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.33,
+      "w02": 1.41,
+      "w03": 1.08,
+      "w04": 1.15,
+      "w05": 1.25,
+      "w06": 1.15,
+      "w07": 1.23,
+      "w08": 1.29,
+      "w09": 1.32,
+      "w10": 1.08,
+      "s01": 1.6,
+      "s02": 1.59,
+      "s03": 2.03,
+      "s04": 1.92,
+      "s05": 2.88,
+      "d01": 13.06
+     }
+    },
+    {
+     "letter": "E",
+     "id": "piper_hi_IN_rohan",
+     "gender": "male",
+     "accent": "",
+     "engine": "Piper (hi_IN-rohan-medium)",
+     "licence": "Model MIT; voice data: IIT Madras Indic TTS database (royalty-free EULA)",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 1.34,
+      "w02": 1.28,
+      "w03": 1.01,
+      "w04": 1.05,
+      "w05": 1.2,
+      "w06": 1.06,
+      "w07": 1.13,
+      "w08": 1.16,
+      "w09": 1.11,
+      "w10": 1.02,
+      "s01": 1.39,
+      "s02": 1.66,
+      "s03": 2.0,
+      "s04": 1.95,
+      "s05": 2.99,
+      "d01": 13.72
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "नमस्ते",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "धन्यवाद",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "हाँ",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "नहीं",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "कृपया",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "पानी",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "खाना",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "दोस्त",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "परिवार",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "आज",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "सुप्रभात।",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "आप कैसे हैं?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "मेरा नाम अरुण है।",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "बस स्टैंड कहाँ है?",
+     "meaning": "Where is the bus stand?"
+    },
+    {
+     "id": "s05",
+     "text": "मुझे नई भाषाएँ सीखना पसंद है।",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "नमस्ते! आपका नाम क्या है?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "मेरा नाम प्रिया है। और आपका?",
+      "meaning": "My name is Priya. And yours?"
+     },
+     {
+      "who": "A",
+      "text": "मेरा नाम अरुण है। आपसे मिलकर खुशी हुई।",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "मुझे भी आपसे मिलकर खुशी हुई।",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "te",
+   "name": "Telugu",
+   "native": "తెలుగు",
+   "note": "Only one voice family (AI4Bharat, one female and one male) could be found for Telugu so far.",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "ai4b_te_female",
+     "gender": "female",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (female speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.61,
+      "w02": 1.68,
+      "w03": 1.81,
+      "w04": 1.38,
+      "w05": 1.67,
+      "w06": 1.33,
+      "w07": 1.55,
+      "w08": 1.54,
+      "w09": 1.45,
+      "w10": 1.44,
+      "s01": 1.74,
+      "s02": 2.31,
+      "s03": 2.2,
+      "s04": 2.77,
+      "s05": 3.33,
+      "d01": 17.09
+     }
+    },
+    {
+     "letter": "B",
+     "id": "ai4b_te_male",
+     "gender": "male",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (male speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.94,
+      "w02": 2.09,
+      "w03": 1.78,
+      "w04": 1.48,
+      "w05": 1.67,
+      "w06": 1.42,
+      "w07": 1.41,
+      "w08": 1.52,
+      "w09": 1.34,
+      "w10": 1.67,
+      "s01": 1.61,
+      "s02": 2.41,
+      "s03": 2.35,
+      "s04": 2.7,
+      "s05": 3.4,
+      "d01": 17.3
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "నమస్కారం",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "ధన్యవాదాలు",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "అవును",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "కాదు",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "దయచేసి",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "నీళ్ళు",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "ఆహారం",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "స్నేహితుడు",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "కుటుంబం",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "ఈరోజు",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "శుభోదయం.",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "మీరు ఎలా ఉన్నారు?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "నా పేరు అరుణ్.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "బస్ స్టాండ్ ఎక్కడ ఉంది?",
+     "meaning": "Where is the bus stand?"
+    },
+    {
+     "id": "s05",
+     "text": "నాకు కొత్త భాషలు నేర్చుకోవడం ఇష్టం.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "నమస్కారం! మీ పేరు ఏమిటి?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "నా పేరు ప్రియ. మరి మీ పేరు?",
+      "meaning": "My name is Priya. And yours?"
+     },
+     {
+      "who": "A",
+      "text": "నా పేరు అరుణ్. మిమ్మల్ని కలవడం సంతోషంగా ఉంది.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "నాకు కూడా సంతోషంగా ఉంది.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ml",
+   "name": "Malayalam",
+   "native": "മലയാളം",
+   "note": "",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "piper_ml_IN_arjun",
+     "gender": "male",
+     "accent": "",
+     "engine": "Piper (ml_IN-arjun-medium)",
+     "licence": "Model MIT; voice data: IIT Madras Indic TTS Malayalam corpus (royalty-free EULA)",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 1.63,
+      "w02": 1.16,
+      "w03": 1.03,
+      "w04": 1.2,
+      "w05": 1.41,
+      "w06": 1.3,
+      "w07": 1.3,
+      "w08": 1.51,
+      "w09": 1.24,
+      "w10": 1.15,
+      "s01": 1.75,
+      "s02": 2.48,
+      "s03": 2.21,
+      "s04": 2.21,
+      "s05": 4.14,
+      "d01": 15.27
+     }
+    },
+    {
+     "letter": "B",
+     "id": "piper_ml_IN_meera",
+     "gender": "female",
+     "accent": "",
+     "engine": "Piper (ml_IN-meera-medium)",
+     "licence": "Model MIT; voice data: IIT Madras Indic TTS Malayalam corpus (royalty-free EULA)",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 1.35,
+      "w02": 1.11,
+      "w03": 1.05,
+      "w04": 1.13,
+      "w05": 1.4,
+      "w06": 1.17,
+      "w07": 1.23,
+      "w08": 1.3,
+      "w09": 1.18,
+      "w10": 1.04,
+      "s01": 1.47,
+      "s02": 1.96,
+      "s03": 1.89,
+      "s04": 2.24,
+      "s05": 3.51,
+      "d01": 13.22
+     }
+    },
+    {
+     "letter": "C",
+     "id": "ai4b_ml_female",
+     "gender": "female",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (female speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.46,
+      "w02": 1.15,
+      "w03": 1.08,
+      "w04": 1.13,
+      "w05": 1.44,
+      "w06": 1.24,
+      "w07": 1.29,
+      "w08": 1.39,
+      "w09": 1.32,
+      "w10": 1.17,
+      "s01": 1.74,
+      "s02": 2.12,
+      "s03": 1.99,
+      "s04": 2.38,
+      "s05": 3.74,
+      "d01": 13.9
+     }
+    },
+    {
+     "letter": "D",
+     "id": "ai4b_ml_male",
+     "gender": "male",
+     "accent": "",
+     "engine": "AI4Bharat Indic-TTS (FastPitch + HiFi-GAN) (male speaker)",
+     "licence": "MIT (models); trained on the IIT Madras Indic TTS database (royalty-free EULA, keep its copyright notice)",
+     "url": "https://github.com/AI4Bharat/Indic-TTS",
+     "durations": {
+      "w01": 1.61,
+      "w02": 1.27,
+      "w03": 1.17,
+      "w04": 1.24,
+      "w05": 1.58,
+      "w06": 1.34,
+      "w07": 1.41,
+      "w08": 1.56,
+      "w09": 1.44,
+      "w10": 1.3,
+      "s01": 1.92,
+      "s02": 2.52,
+      "s03": 2.24,
+      "s04": 2.83,
+      "s05": 4.25,
+      "d01": 15.57
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "നമസ്കാരം",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "നന്ദി",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "അതെ",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "ഇല്ല",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "ദയവായി",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "വെള്ളം",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "ഭക്ഷണം",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "സുഹൃത്ത്",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "കുടുംബം",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "ഇന്ന്",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "സുപ്രഭാതം.",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "നിങ്ങൾക്ക് സുഖമാണോ?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "എന്റെ പേര് അരുൺ.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?",
+     "meaning": "Where is the bus stand?"
+    },
+    {
+     "id": "s05",
+     "text": "എനിക്ക് പുതിയ ഭാഷകൾ പഠിക്കാൻ ഇഷ്ടമാണ്.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "നമസ്കാരം! നിങ്ങളുടെ പേര് എന്താണ്?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "എന്റെ പേര് പ്രിയ. നിങ്ങളുടെയോ?",
+      "meaning": "My name is Priya. And yours?"
+     },
+     {
+      "who": "A",
+      "text": "എന്റെ പേര് അരുൺ. പരിചയപ്പെട്ടതിൽ സന്തോഷം.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "എനിക്കും സന്തോഷം.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "fr",
+   "name": "French",
+   "native": "Français",
+   "note": "",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "piper_fr_FR_upmc_jessica",
+     "gender": "female",
+     "accent": "",
+     "engine": "Piper (fr_FR-upmc-medium, speaker 0)",
+     "licence": "Model MIT; voice data: UPMC Pierre/Jessica dataset, CC BY-SA 4.0",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.84,
+      "w02": 0.8,
+      "w03": 0.52,
+      "w04": 0.5,
+      "w05": 0.96,
+      "w06": 0.38,
+      "w07": 0.97,
+      "w08": 0.69,
+      "w09": 0.7,
+      "w10": 0.89,
+      "s01": 1.28,
+      "s02": 1.51,
+      "s03": 1.41,
+      "s04": 1.85,
+      "s05": 2.38,
+      "d01": 9.61
+     }
+    },
+    {
+     "letter": "B",
+     "id": "piper_fr_FR_upmc_pierre",
+     "gender": "male",
+     "accent": "",
+     "engine": "Piper (fr_FR-upmc-medium, speaker 1)",
+     "licence": "Model MIT; voice data: UPMC Pierre/Jessica dataset, CC BY-SA 4.0",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.98,
+      "w02": 0.97,
+      "w03": 0.67,
+      "w04": 0.62,
+      "w05": 1.01,
+      "w06": 0.63,
+      "w07": 0.97,
+      "w08": 0.72,
+      "w09": 0.81,
+      "w10": 0.84,
+      "s01": 1.39,
+      "s02": 0.99,
+      "s03": 1.44,
+      "s04": 1.46,
+      "s05": 2.0,
+      "d01": 9.29
+     }
+    },
+    {
+     "letter": "C",
+     "id": "piper_fr_FR_siwis",
+     "gender": "female",
+     "accent": "",
+     "engine": "Piper (fr_FR-siwis-medium)",
+     "licence": "Model MIT; voice data: SIWIS dataset, CC BY 4.0",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 1.06,
+      "w02": 0.88,
+      "w03": 0.79,
+      "w04": 0.75,
+      "w05": 1.19,
+      "w06": 0.65,
+      "w07": 1.16,
+      "w08": 0.7,
+      "w09": 1.1,
+      "w10": 1.13,
+      "s01": 1.48,
+      "s02": 1.01,
+      "s03": 1.45,
+      "s04": 1.59,
+      "s05": 2.16,
+      "d01": 9.96
+     }
+    },
+    {
+     "letter": "D",
+     "id": "kokoro_ff_siwis",
+     "gender": "female",
+     "accent": "",
+     "engine": "Kokoro-82M (voice ff_siwis)",
+     "licence": "Apache 2.0",
+     "url": "https://github.com/hexgrad/kokoro",
+     "durations": {
+      "w01": 1.01,
+      "w02": 0.94,
+      "w03": 0.67,
+      "w04": 0.73,
+      "w05": 1.01,
+      "w06": 0.58,
+      "w07": 1.11,
+      "w08": 0.82,
+      "w09": 0.9,
+      "w10": 1.03,
+      "s01": 1.41,
+      "s02": 1.24,
+      "s03": 1.71,
+      "s04": 1.58,
+      "s05": 2.05,
+      "d01": 9.57
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "Bonjour",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "Merci",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "Oui",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "Non",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "S'il vous plaît",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "Eau",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "Nourriture",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "Ami",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "Famille",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "Aujourd'hui",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "Bonjour à tous.",
+     "meaning": "Hello, everyone."
+    },
+    {
+     "id": "s02",
+     "text": "Comment allez-vous ?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "Je m'appelle Arun.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "Où est la gare routière ?",
+     "meaning": "Where is the bus station?"
+    },
+    {
+     "id": "s05",
+     "text": "J'aime apprendre de nouvelles langues.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "Bonjour ! Comment vous appelez-vous ?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "Je m'appelle Priya. Et vous ?",
+      "meaning": "My name is Priya. And you?"
+     },
+     {
+      "who": "A",
+      "text": "Je m'appelle Arun. Ravi de vous rencontrer.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "Ravie de vous rencontrer aussi.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  },
+  {
+   "code": "de",
+   "name": "German",
+   "native": "Deutsch",
+   "note": "Two of the German female voices come from smaller, lower quality models. Kokoro has no German voice.",
+   "voices": [
+    {
+     "letter": "A",
+     "id": "piper_de_DE_ramona",
+     "gender": "female",
+     "accent": "",
+     "engine": "Piper (de_DE-ramona-low)",
+     "licence": "Model MIT; voice data: M-AILABS speech dataset (free use, see its licence)",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.78,
+      "w02": 0.85,
+      "w03": 0.64,
+      "w04": 0.74,
+      "w05": 0.83,
+      "w06": 0.8,
+      "w07": 0.74,
+      "w08": 0.77,
+      "w09": 1.3,
+      "w10": 0.91,
+      "s01": 1.1,
+      "s02": 1.38,
+      "s03": 1.65,
+      "s04": 1.55,
+      "s05": 2.02,
+      "d01": 9.61
+     }
+    },
+    {
+     "letter": "B",
+     "id": "piper_de_DE_kerstin",
+     "gender": "female",
+     "accent": "",
+     "engine": "Piper (de_DE-kerstin-low)",
+     "licence": "Model MIT; voice data: Kerstin dataset, CC0",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.54,
+      "w02": 0.5,
+      "w03": 0.43,
+      "w04": 0.45,
+      "w05": 0.51,
+      "w06": 0.51,
+      "w07": 0.5,
+      "w08": 0.67,
+      "w09": 0.77,
+      "w10": 0.58,
+      "s01": 1.33,
+      "s02": 1.09,
+      "s03": 1.22,
+      "s04": 1.94,
+      "s05": 2.05,
+      "d01": 8.7
+     }
+    },
+    {
+     "letter": "C",
+     "id": "piper_de_DE_thorsten",
+     "gender": "male",
+     "accent": "",
+     "engine": "Piper (de_DE-thorsten-high)",
+     "licence": "Model MIT; voice data: Thorsten-Voice dataset, CC0",
+     "url": "https://github.com/rhasspy/piper",
+     "durations": {
+      "w01": 0.77,
+      "w02": 0.86,
+      "w03": 0.66,
+      "w04": 0.73,
+      "w05": 0.66,
+      "w06": 0.75,
+      "w07": 0.92,
+      "w08": 0.82,
+      "w09": 1.17,
+      "w10": 0.97,
+      "s01": 1.17,
+      "s02": 1.25,
+      "s03": 1.44,
+      "s04": 1.45,
+      "s05": 1.83,
+      "d01": 8.74
+     }
+    },
+    {
+     "letter": "D",
+     "id": "coqui_de_css10",
+     "gender": "female",
+     "accent": "",
+     "engine": "Coqui TTS VITS (CSS10 German, Neon)",
+     "licence": "BSD-3-Clause (model); CSS10 dataset from LibriVox (public domain)",
+     "url": "https://github.com/coqui-ai/TTS",
+     "durations": {
+      "w01": 2.23,
+      "w02": 2.02,
+      "w03": 2.21,
+      "w04": 1.95,
+      "w05": 1.66,
+      "w06": 0.93,
+      "w07": 1.33,
+      "w08": 1.62,
+      "w09": 4.25,
+      "w10": 1.19,
+      "s01": 3.27,
+      "s02": 2.34,
+      "s03": 2.39,
+      "s04": 3.0,
+      "s05": 3.61,
+      "d01": 18.2
+     }
+    }
+   ],
+   "words": [
+    {
+     "id": "w01",
+     "text": "Hallo",
+     "meaning": "Hello"
+    },
+    {
+     "id": "w02",
+     "text": "Danke",
+     "meaning": "Thank you"
+    },
+    {
+     "id": "w03",
+     "text": "Ja",
+     "meaning": "Yes"
+    },
+    {
+     "id": "w04",
+     "text": "Nein",
+     "meaning": "No"
+    },
+    {
+     "id": "w05",
+     "text": "Bitte",
+     "meaning": "Please"
+    },
+    {
+     "id": "w06",
+     "text": "Wasser",
+     "meaning": "Water"
+    },
+    {
+     "id": "w07",
+     "text": "Essen",
+     "meaning": "Food"
+    },
+    {
+     "id": "w08",
+     "text": "Freund",
+     "meaning": "Friend"
+    },
+    {
+     "id": "w09",
+     "text": "Familie",
+     "meaning": "Family"
+    },
+    {
+     "id": "w10",
+     "text": "Heute",
+     "meaning": "Today"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "s01",
+     "text": "Guten Morgen.",
+     "meaning": "Good morning."
+    },
+    {
+     "id": "s02",
+     "text": "Wie geht es Ihnen?",
+     "meaning": "How are you?"
+    },
+    {
+     "id": "s03",
+     "text": "Ich heiße Arun.",
+     "meaning": "My name is Arun."
+    },
+    {
+     "id": "s04",
+     "text": "Wo ist der Busbahnhof?",
+     "meaning": "Where is the bus station?"
+    },
+    {
+     "id": "s05",
+     "text": "Ich lerne gern neue Sprachen.",
+     "meaning": "I like learning new languages."
+    }
+   ],
+   "dialogue": {
+    "id": "d01",
+    "lines": [
+     {
+      "who": "A",
+      "text": "Hallo! Wie heißen Sie?",
+      "meaning": "Hello! What is your name?"
+     },
+     {
+      "who": "B",
+      "text": "Ich heiße Priya. Und Sie?",
+      "meaning": "My name is Priya. And you?"
+     },
+     {
+      "who": "A",
+      "text": "Ich heiße Arun. Freut mich, Sie kennenzulernen.",
+      "meaning": "My name is Arun. Nice to meet you."
+     },
+     {
+      "who": "B",
+      "text": "Freut mich auch.",
+      "meaning": "Nice to meet you too."
+     }
+    ]
+   }
+  }
+ ]
+}

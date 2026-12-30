@@ -1,0 +1,202 @@
+{
+ "en": [
+  {
+   "id": "kokoro_af_heart",
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "lang": "en-us",
+   "gender": "female",
+   "accent": "US"
+  },
+  {
+   "id": "kokoro_am_michael",
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "lang": "en-us",
+   "gender": "male",
+   "accent": "US"
+  },
+  {
+   "id": "kokoro_bf_emma",
+   "engine": "kokoro",
+   "voice": "bf_emma",
+   "lang": "en-gb",
+   "gender": "female",
+   "accent": "UK"
+  },
+  {
+   "id": "kokoro_bm_george",
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "lang": "en-gb",
+   "gender": "male",
+   "accent": "UK"
+  },
+  {
+   "id": "piper_en_GB_cori",
+   "engine": "piper",
+   "model": "en_GB-cori-high",
+   "sid": 0,
+   "gender": "female",
+   "accent": "UK"
+  }
+ ],
+ "ta": [
+  {
+   "id": "ai4b_ta_female",
+   "engine": "ai4b",
+   "lang": "ta",
+   "speaker": "female",
+   "gender": "female"
+  },
+  {
+   "id": "ai4b_ta_male",
+   "engine": "ai4b",
+   "lang": "ta",
+   "speaker": "male",
+   "gender": "male"
+  }
+ ],
+ "hi": [
+  {
+   "id": "kokoro_hf_alpha",
+   "engine": "kokoro",
+   "voice": "hf_alpha",
+   "lang": "hi",
+   "gender": "female"
+  },
+  {
+   "id": "kokoro_hm_omega",
+   "engine": "kokoro",
+   "voice": "hm_omega",
+   "lang": "hi",
+   "gender": "male"
+  },
+  {
+   "id": "ai4b_hi_female",
+   "engine": "ai4b",
+   "lang": "hi",
+   "speaker": "female",
+   "gender": "female"
+  },
+  {
+   "id": "ai4b_hi_male",
+   "engine": "ai4b",
+   "lang": "hi",
+   "speaker": "male",
+   "gender": "male"
+  },
+  {
+   "id": "piper_hi_IN_rohan",
+   "engine": "piper",
+   "model": "hi_IN-rohan-medium",
+   "sid": 0,
+   "gender": "male"
+  }
+ ],
+ "te": [
+  {
+   "id": "ai4b_te_female",
+   "engine": "ai4b",
+   "lang": "te",
+   "speaker": "female",
+   "gender": "female"
+  },
+  {
+   "id": "ai4b_te_male",
+   "engine": "ai4b",
+   "lang": "te",
+   "speaker": "male",
+   "gender": "male"
+  }
+ ],
+ "ml": [
+  {
+   "id": "ai4b_ml_female",
+   "engine": "ai4b",
+   "lang": "ml",
+   "speaker": "female",
+   "gender": "female"
+  },
+  {
+   "id": "ai4b_ml_male",
+   "engine": "ai4b",
+   "lang": "ml",
+   "speaker": "male",
+   "gender": "male"
+  },
+  {
+   "id": "piper_ml_IN_meera",
+   "engine": "piper",
+   "model": "ml_IN-meera-medium",
+   "sid": 0,
+   "gender": "female"
+  },
+  {
+   "id": "piper_ml_IN_arjun",
+   "engine": "piper",
+   "model": "ml_IN-arjun-medium",
+   "sid": 0,
+   "gender": "male"
+  }
+ ],
+ "fr": [
+  {
+   "id": "kokoro_ff_siwis",
+   "engine": "kokoro",
+   "voice": "ff_siwis",
+   "lang": "fr-fr",
+   "gender": "female"
+  },
+  {
+   "id": "piper_fr_FR_siwis",
+   "engine": "piper",
+   "model": "fr_FR-siwis-medium",
+   "sid": 0,
+   "gender": "female"
+  },
+  {
+   "id": "piper_fr_FR_upmc_jessica",
+   "engine": "piper",
+   "model": "fr_FR-upmc-medium",
+   "sid": 0,
+   "gender": "female"
+  },
+  {
+   "id": "piper_fr_FR_upmc_pierre",
+   "engine": "piper",
+   "model": "fr_FR-upmc-medium",
+   "sid": 1,
+   "gender": "male"
+  }
+ ],
+ "de": [
+  {
+   "id": "piper_de_DE_thorsten",
+   "engine": "piper",
+   "model": "de_DE-thorsten-high",
+   "sid": 0,
+   "gender": "male"
+  },
+  {
+   "id": "piper_de_DE_kerstin",
+   "engine": "piper",
+   "model": "de_DE-kerstin-low",
+   "sid": 0,
+   "gender": "female"
+  },
+  {
+   "id": "piper_de_DE_ramona",
+   "engine": "piper",
+   "model": "de_DE-ramona-low",
+   "sid": 0,
+   "gender": "female"
+  },
+  {
+   "id": "coqui_de_css10",
+   "engine": "coqui",
+   "model": "tts_models/de/css10/vits-neon",
+   "gender": "female"
+  }
+ ]
+}
